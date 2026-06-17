@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">RoyaFit — Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'AkzidenzCondensed';
+  src: url('Akzidenz-Grotesk-BQ-Light-Condensed_2824.ttf') format('truetype');
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'AkzidenzCondensed';
+  src: url('Akzidenz-Grotesk_BQ_Condensed.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'AkzidenzCondensed';
+  src: url('akzidenz-grotesk-bq-medium.ttf') format('truetype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+</style>
+<style>
+:root {
+  --lime:        #CDDC29;
+  --lime-dark:   #A8B520;
+  --lime-pale:   #F4F8C2;
+  --lime-muted:  rgba(205,220,41,0.10);
+  --black:       #0A0A0A;
+  --charcoal:    #1C1C1C;
+  --grey-mid:    #5A5A5A;
+  --grey-light:  #E8E8E8;
+  --white:       #FFFFFF;
+  --off-white:   #F7F7F2;
+  --ink:         #1A1A1A;
+  --ink-mid:     #4A4A4A;
+  --ink-muted:   #888888;
+  --skew:        -28deg;
+  --font-display:'AkzidenzCondensed','Bebas Neue',Impact,sans-serif;
+  --font-body:   'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --ease:        cubic-bezier(0.0,0.0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--white);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;}
+a{color:inherit;text-decoration:none;}
+
+/* ── COVER ── */
+.cover{
+  min-height:100svh;
+  position:relative;
+  display:flex;flex-direction:column;
+  background:var(--black);
+  overflow:hidden;
+}
+.cover-photo{position:absolute;inset:0;z-index:0;}
+.cover-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.cover-photo-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,#1c1c1c 0%,#0a0a0a 100%);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;
+  font-family:var(--font-body);font-size:11px;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(255,255,255,0.18);
+}
+.cover-photo-placeholder svg{width:44px;height:44px;opacity:0.3;}
+.cover-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(
+    180deg,
+    rgba(10,10,10,0.55) 0%,
+    rgba(10,10,10,0.2)  35%,
+    rgba(10,10,10,0.65) 72%,
+    rgba(10,10,10,0.96) 100%
+  );
+}
+.cover-inner{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  min-height:100svh;
+  padding:36px 48px 52px;
+}
+.cover-top{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cover-logos{display:flex;align-items:center;}
+.logo-client-text{
+  font-family:var(--font-display);font-weight:500;
+  font-size:20px;letter-spacing:0.06em;
+  color:rgba(255,255,255,0.75);text-transform:uppercase;
+}
+.logo-client-img{
+  max-height:44px;max-width:180px;width:auto;height:auto;
+  object-fit:contain;object-position:left center;
+  filter:brightness(0) invert(1);opacity:0.85;
+}
+.cover-slash{
+  display:flex;align-items:center;gap:5px;
+  padding:0 20px;flex-shrink:0;
+}
+.cover-slash span{
+  display:block;width:2px;
+  background:var(--lime);transform:skewX(var(--skew));
+}
+.cover-slash span:nth-child(1){height:36px;}
+.cover-slash span:nth-child(2){height:24px;opacity:0.35;}
+.logo-rf-text{
+  font-family:var(--font-display);font-weight:500;
+  font-size:20px;letter-spacing:0.06em;
+  color:var(--lime);text-transform:uppercase;
+}
+.logo-rf-img{
+  max-height:40px;max-width:140px;width:auto;height:auto;
+  object-fit:contain;object-position:right center;
+  filter:brightness(0) invert(1);opacity:0.9;
+}
+.cover-stage-pill{
+  font-family:var(--font-body);font-size:9px;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--lime);
+  border:1px solid rgba(205,220,41,0.4);
+  padding:6px 14px;border-radius:9999px;
+}
+.cover-bottom{}
+.cover-eyebrow{
+  font-family:var(--font-body);font-size:10px;font-weight:700;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:18px;
+  display:flex;align-items:center;gap:14px;
+}
+.cover-eyebrow::before{
+  content:'';display:block;
+  width:28px;height:2px;
+  background:var(--lime);transform:skewX(var(--skew));flex-shrink:0;
+}
+.cover-headline{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(56px,12vw,136px);
+  line-height:0.88;color:var(--white);
+  letter-spacing:0.01em;text-transform:uppercase;
+}
+.cover-meta{
+  margin-top:36px;padding-top:28px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;flex-wrap:wrap;gap:24px;
+}
+.cover-meta-item{display:flex;flex-direction:column;gap:4px;}
+.cover-meta-label{
+  font-family:var(--font-body);font-size:9px;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+}
+.cover-meta-value{
+  font-family:var(--font-display);font-weight:400;font-size:15px;
+  letter-spacing:0.05em;text-transform:uppercase;
+  color:rgba(255,255,255,0.8);
+}
+.cover-meta-divider{
+  width:1px;height:28px;
+  background:rgba(255,255,255,0.12);flex-shrink:0;
+}
+
+/* ── EVENT DESCRIPTION ── */
+.event-desc{
+  background:var(--off-white);
+  padding:80px 48px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+  border-bottom:1px solid var(--grey-light);
+}
+.section-eyebrow{
+  font-family:var(--font-body);font-size:10px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--lime-dark);margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-eyebrow::before{
+  content:'';display:block;
+  width:18px;height:2px;
+  background:var(--lime);transform:skewX(var(--skew));flex-shrink:0;
+}
+.event-desc-title{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(36px,5vw,60px);
+  line-height:0.92;color:var(--black);
+  text-transform:uppercase;margin-bottom:24px;
+}
+.event-desc-title em{font-style:normal;color:var(--lime-dark);}
+.event-desc-body{
+  font-size:15px;line-height:1.8;color:var(--ink-mid);
+}
+
+/* Included items panel */
+.included-panel{
+  background:var(--black);
+  padding:36px 40px;
+}
+.included-title{
+  font-family:var(--font-body);font-size:10px;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:20px;
+}
+.included-list{
+  display:flex;flex-direction:column;gap:0;
+}
+.included-item{
+  display:flex;align-items:center;gap:14px;
+  font-size:14px;font-weight:500;
+  color:rgba(255,255,255,0.75);
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.included-item:last-child{border-bottom:none;}
+.included-item::before{
+  content:'';display:block;
+  width:8px;height:2px;
+  background:var(--lime);
+  transform:skewX(var(--skew));flex-shrink:0;
+}
+
+/* ── TIMELINE ── */
+.timeline-section{
+  background:var(--white);
+  padding:80px 48px;
+  border-bottom:1px solid var(--grey-light);
+}
+.timeline-header{margin-bottom:48px;}
+.timeline-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:3px;
+}
+.timeline-block{
+  background:var(--off-white);
+  padding:32px 28px;
+  border:1px solid var(--grey-light);
+  position:relative;
+  overflow:hidden;
+  transition:background 0.25s var(--ease);
+}
+.timeline-block:hover{background:var(--lime-pale);}
+.timeline-block::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:transparent;
+  transition:background 0.25s;
+}
+.timeline-block:hover::after{background:var(--lime);}
+.timeline-time{
+  font-family:var(--font-display);font-weight:400;
+  font-size:32px;letter-spacing:0.02em;
+  color:var(--lime-dark);line-height:1;
+  margin-bottom:8px;
+}
+.timeline-activity{
+  font-family:var(--font-display);font-weight:500;
+  font-size:20px;letter-spacing:0.03em;
+  color:var(--black);line-height:1.1;
+  margin-bottom:6px;text-transform:uppercase;
+}
+.timeline-note{
+  font-size:12px;color:var(--ink-muted);line-height:1.5;
+}
+
+/* ── INVESTMENT ── */
+.investment-section{
+  background:var(--black);
+  padding:80px 48px;
+  position:relative;overflow:hidden;
+}
+.investment-section::before{
+  content:'';position:absolute;
+  top:-80px;right:-40px;
+  width:4px;height:200%;
+  background:var(--lime);
+  transform:skewX(var(--skew));
+  opacity:0.12;
+}
+.investment-section::after{
+  content:'';position:absolute;
+  top:-80px;right:-18px;
+  width:2px;height:200%;
+  background:var(--lime);
+  transform:skewX(var(--skew));
+  opacity:0.06;
+}
+.investment-inner{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;align-items:start;
+}
+.invest-eyebrow{
+  font-family:var(--font-body);font-size:10px;font-weight:700;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;
+}
+.invest-eyebrow::before{
+  content:'';display:block;
+  width:18px;height:2px;
+  background:var(--lime);transform:skewX(var(--skew));flex-shrink:0;
+}
+.cost-total-num{
+  font-family:var(--font-display);font-weight:300;
+  font-size:clamp(64px,10vw,96px);
+  line-height:1;color:var(--white);
+  letter-spacing:-0.01em;
+}
+.cost-total-num em{font-style:normal;color:var(--lime);}
+.cost-total-label{
+  font-family:var(--font-body);font-size:11px;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-top:6px;
+}
+.cost-breakdown{
+  margin-top:36px;
+  display:flex;flex-direction:column;gap:0;
+}
+.cost-line{
+  display:flex;justify-content:space-between;
+  align-items:baseline;
+  padding:16px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.cost-line:last-child{border-bottom:none;}
+.cost-line-label{
+  font-size:13px;color:rgba(255,255,255,0.5);font-weight:400;
+}
+.cost-line-amount{
+  font-family:var(--font-display);font-weight:400;
+  font-size:22px;letter-spacing:0.03em;
+  color:rgba(255,255,255,0.75);
+}
+
+/* Notes panel */
+.notes-panel{}
+.notes-eyebrow{
+  font-family:var(--font-body);font-size:10px;font-weight:700;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.notes-eyebrow::before{
+  content:'';display:block;
+  width:18px;height:2px;
+  background:var(--lime);transform:skewX(var(--skew));flex-shrink:0;
+}
+.notes-list{
+  display:flex;flex-direction:column;gap:14px;
+}
+.notes-item{
+  display:flex;align-items:flex-start;gap:14px;
+  font-size:13px;line-height:1.7;
+  color:rgba(255,255,255,0.55);
+}
+.notes-item::before{
+  content:'';display:block;
+  width:8px;height:2px;
+  background:var(--lime);
+  transform:skewX(var(--skew));
+  flex-shrink:0;margin-top:10px;
+}
+
+/* ── NEXT STEPS ── */
+.next-section{
+  background:var(--lime);
+  padding:72px 48px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:48px;
+  align-items:center;
+  position:relative;overflow:hidden;
+}
+.next-section::after{
+  content:'';position:absolute;
+  top:-60px;right:-30px;
+  width:3px;height:200%;
+  background:rgba(10,10,10,0.1);
+  transform:skewX(var(--skew));
+}
+.next-headline{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(28px,4.5vw,56px);
+  line-height:0.95;color:var(--black);
+  text-transform:uppercase;
+}
+.next-headline em{font-style:normal;opacity:0.35;}
+.next-steps-list{
+  margin-top:20px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.next-step{
+  display:flex;align-items:center;gap:14px;
+  font-size:13px;font-weight:600;
+  color:rgba(10,10,10,0.65);
+}
+.next-step-num{
+  font-family:var(--font-display);font-weight:500;
+  font-size:20px;color:var(--black);
+  opacity:0.35;flex-shrink:0;width:20px;
+}
+.next-cta{
+  display:flex;flex-direction:column;
+  gap:10px;flex-shrink:0;
+}
+.next-cta a{
+  font-family:var(--font-body);font-size:13px;font-weight:600;
+  letter-spacing:0.06em;color:rgba(10,10,10,0.5);
+  transition:color 0.2s;white-space:nowrap;
+}
+.next-cta a:hover{color:var(--black);}
+.next-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--black);color:var(--white);
+  font-family:var(--font-body);font-size:11px;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:14px 24px;border-radius:9999px;
+  transition:background 0.2s,transform 0.2s;white-space:nowrap;
+}
+.next-btn:hover{background:var(--charcoal);transform:translateY(-2px);}
+
+/* ── FOOTER ── */
+.footer{
+  background:var(--charcoal);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:32px 48px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-brand{display:flex;align-items:center;gap:12px;}
+.footer-mark{
+  width:36px;height:36px;
+  background:var(--lime);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:500;
+  font-size:12px;color:var(--black);letter-spacing:0.02em;
+}
+.footer-name{
+  font-family:var(--font-display);font-weight:500;
+  font-size:18px;letter-spacing:0.04em;
+  color:var(--white);text-transform:uppercase;
+}
+.footer-links{display:flex;flex-wrap:wrap;gap:20px;}
+.footer-links a{
+  font-size:11px;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--lime);}
+.footer-address{
+  font-size:11px;color:rgba(255,255,255,0.2);
+  letter-spacing:0.04em;
+}
+
+/* ── REVEAL ── */
+.reveal{
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.5s var(--ease),transform 0.5s var(--ease);
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .cover-inner{padding:24px 24px 40px;}
+  .event-desc{grid-template-columns:1fr;gap:40px;padding:56px 24px;}
+  .timeline-section{padding:56px 24px;}
+  .investment-inner{grid-template-columns:1fr;gap:48px;}
+  .investment-section{padding:56px 24px;}
+  .next-section{grid-template-columns:1fr;padding:56px 24px;gap:32px;}
+  .next-cta{align-items:flex-start;}
+  .footer{padding:28px 24px;flex-direction:column;align-items:flex-start;gap:20px;}
+}
+@media(max-width:480px){
+  .cover-meta-divider{display:none;}
+  .cover-meta{gap:16px;}
+  .timeline-grid{grid-template-columns:1fr 1fr;}
+  .investment-section{padding:48px 20px;}
+  .next-section{padding:48px 20px;}
+}
+@media(max-width:380px){
+  .timeline-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-photo" id="cover-photo-wrap">
+    <div class="cover-photo-placeholder">
+      <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="18" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 28L13 20L19 26L25 20L36 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Cover photo
+    </div>
+  </div>
+  <div class="cover-overlay"></div>
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="cover-logos">
+        <div id="client-logo-el"></div>
+        <div class="cover-slash"><span></span><span></span></div>
+        <div id="rf-logo-el"></div>
+      </div>
+      <div class="cover-stage-pill">Final Proposal</div>
+    </div>
+    <div></div>
+    <div class="cover-bottom">
+      <div class="cover-eyebrow" id="cover-eyebrow-el"></div>
+      <h1 class="cover-headline" id="cover-headline-el"></h1>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Prepared for</span>
+          <span class="cover-meta-value" id="cover-client-el"></span>
+        </div>
+        <div class="cover-meta-divider" id="date-divider" style="display:none"></div>
+        <div class="cover-meta-item" id="date-meta" style="display:none">
+          <span class="cover-meta-label">Event Date</span>
+          <span class="cover-meta-value" id="cover-date-el"></span>
+        </div>
+        <div class="cover-meta-divider"></div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">Presented by</span>
+          <span class="cover-meta-value">RoyaFit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENT DESCRIPTION -->
+<section class="event-desc reveal">
+  <div>
+    <div class="section-eyebrow">Event Description</div>
+    <h2 class="event-desc-title" id="event-title-el"></h2>
+    <p class="event-desc-body" id="event-desc-el"></p>
+  </div>
+  <div class="included-panel" id="included-panel" style="display:none">
+    <div class="included-title">What's Included</div>
+    <div class="included-list" id="included-container"></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section reveal">
+  <div class="timeline-header">
+    <div class="section-eyebrow">Schedule</div>
+    <h2 style="font-family:var(--font-display);font-weight:500;font-size:clamp(32px,5vw,56px);line-height:0.92;color:var(--black);text-transform:uppercase;letter-spacing:0.01em;">Timeline</h2>
+  </div>
+  <div class="timeline-grid" id="timeline-container"></div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="investment-section reveal">
+  <div class="investment-inner">
+    <div>
+      <div class="invest-eyebrow">Investment</div>
+      <div class="cost-total-num" id="cost-total-el"></div>
+      <div class="cost-total-label">Total Investment</div>
+      <div class="cost-breakdown" id="cost-breakdown-container"></div>
+    </div>
+    <div class="notes-panel">
+      <div class="notes-eyebrow">Additional Notes</div>
+      <div class="notes-list" id="notes-container"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<div class="next-section reveal">
+  <div>
+    <div class="next-headline">Ready to <em>make it</em><br>official?</div>
+    <div class="next-steps-list">
+      <div class="next-step"><span class="next-step-num">01</span>Review this proposal and confirm your selections</div>
+      <div class="next-step"><span class="next-step-num">02</span>Submit your 25% deposit to secure your date</div>
+      <div class="next-step"><span class="next-step-num">03</span>We handle every detail from here</div>
+    </div>
+  </div>
+  <div class="next-cta">
+    <a href="mailto:Roya@RFStudiosMiami.com">Roya@RFStudiosMiami.com</a>
+    <a href="tel:7863825196">786.382.5196</a>
+    <a href="mailto:Roya@RFStudiosMiami.com" class="next-btn">Book Now →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="footer-mark">RYF</div>
+    <div class="footer-name">RoyaFit</div>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:Roya@RFStudiosMiami.com">Roya@RFStudiosMiami.com</a>
+    <a href="tel:7863825196">786.382.5196</a>
+    <a href="https://royafit.com" target="_blank">royafit.com</a>
+  </div>
+  <div class="footer-address">910 West Ave, Studio B · Miami Beach, FL 33139</div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG — edit everything here
+   ============================================================ */
+const CONFIG = {
+
+  client: {
+    name:    "Catalyst Miami",
+    logoUrl: "",
+    logoAlt: "Catalyst Miami",
+  },
+
+  royafitLogoUrl: "",
+
+  cover: {
+    photoUrl: "",
+    eyebrow:  "Day of Wellness · July 24, 2025",
+    headline: "Your\nProposal",
+    date:     "July 24, 2025",   // Leave "" to hide
+  },
+
+  event: {
+    title:       "Day of\nWellness",
+    description: "A day of wellness for the Catalyst Miami team with chair massage, yoga, and aerial yoga. We will have two class options so that everyone can choose their preferred format. Your group may also enjoy our eucalyptus steam room and receive their relaxing chair massages. We will complete our rejuvenating day with a team photo, gift bags, and a closing team activity.",
+
+    // Optional — leave [] to hide the "What's Included" panel
+    included: [
+      "Chair massage — available throughout",
+      "Two class format options",
+      "Access to eucalyptus steam room",
+      "Gift bags for all guests",
+      "Team photo + closing activity",
+      "All equipment provided by RF Studios",
+    ],
+  },
+
+  timeline: [
+    { time: "12:45PM", activity: "Welcome",        note: "Arrival & orientation" },
+    { time: "1:00PM",  activity: "Aerial Yoga",    note: "Freestanding hammocks" },
+    { time: "2:00PM",  activity: "Hatha Yoga",     note: "" },
+    { time: "All Day", activity: "Chair Massage",  note: "Available throughout" },
+    { time: "3:00PM",  activity: "Team Closing",   note: "Team photo + activity" },
+  ],
+
+  cost: {
+    total: "$2,700",
+    breakdown: [
+      { label: "25% Deposit to Secure Date", amount: "$675" },
+      { label: "Balance Due Day Of Event",   amount: "$2,025" },
+    ],
+  },
+
+  notes: [
+    "RF Studios will provide all equipment for proposed activities.",
+    "Option to change either class format to any yoga or sound healing.",
+    "Capacity: up to 26 guests.",
+    "A 25% deposit is required to secure your date.",
+  ],
+
+};
+/* ============================================================
+   END CONFIG
+   ============================================================ */
+
+// Page title
+document.getElementById('page-title').textContent =
+  `${CONFIG.client.name} × RoyaFit — Proposal`;
+
+// Client logo
+const clientEl = document.getElementById('client-logo-el');
+clientEl.innerHTML = CONFIG.client.logoUrl
+  ? `<img src="${CONFIG.client.logoUrl}" alt="${CONFIG.client.logoAlt}" class="logo-client-img">`
+  : `<span class="logo-client-text">${CONFIG.client.name}</span>`;
+
+// RoyaFit logo
+const rfEl = document.getElementById('rf-logo-el');
+rfEl.innerHTML = CONFIG.royafitLogoUrl
+  ? `<img src="${CONFIG.royafitLogoUrl}" alt="RoyaFit" class="logo-rf-img">`
+  : `<span class="logo-rf-text">RoyaFit</span>`;
+
+// Cover photo
+if (CONFIG.cover.photoUrl) {
+  document.getElementById('cover-photo-wrap').innerHTML =
+    `<img src="${CONFIG.cover.photoUrl}" alt="Cover">`;
+}
+
+// Cover text
+document.getElementById('cover-eyebrow-el').textContent = CONFIG.cover.eyebrow;
+document.getElementById('cover-headline-el').innerHTML =
+  CONFIG.cover.headline.replace(/\n/g,'<br>');
+document.getElementById('cover-client-el').textContent = CONFIG.client.name;
+
+if (CONFIG.cover.date) {
+  document.getElementById('cover-date-el').textContent = CONFIG.cover.date;
+  document.getElementById('date-meta').style.display = '';
+  document.getElementById('date-divider').style.display = '';
+}
+
+// Event
+document.getElementById('event-title-el').innerHTML =
+  CONFIG.event.title.replace(/\n/g,'<br>');
+document.getElementById('event-desc-el').textContent = CONFIG.event.description;
+
+if (CONFIG.event.included && CONFIG.event.included.length) {
+  document.getElementById('included-panel').style.display = '';
+  const inc = document.getElementById('included-container');
+  CONFIG.event.included.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'included-item';
+    d.textContent = item;
+    inc.appendChild(d);
+  });
+}
+
+// Timeline
+const tlContainer = document.getElementById('timeline-container');
+CONFIG.timeline.forEach(item => {
+  const d = document.createElement('div');
+  d.className = 'timeline-block';
+  d.innerHTML = `
+    <div class="timeline-time">${item.time}</div>
+    <div class="timeline-activity">${item.activity}</div>
+    ${item.note ? `<div class="timeline-note">${item.note}</div>` : ''}`;
+  tlContainer.appendChild(d);
+});
+
+// Cost
+document.getElementById('cost-total-el').innerHTML =
+  CONFIG.cost.total.replace(/(\$[\d,]+)/, '<em>$1</em>');
+const costContainer = document.getElementById('cost-breakdown-container');
+CONFIG.cost.breakdown.forEach(line => {
+  const d = document.createElement('div');
+  d.className = 'cost-line';
+  d.innerHTML = `<span class="cost-line-label">${line.label}</span>
+                 <span class="cost-line-amount">${line.amount}</span>`;
+  costContainer.appendChild(d);
+});
+
+// Notes
+const notesContainer = document.getElementById('notes-container');
+CONFIG.notes.forEach(note => {
+  const d = document.createElement('div');
+  d.className = 'notes-item';
+  d.textContent = note;
+  notesContainer.appendChild(d);
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
